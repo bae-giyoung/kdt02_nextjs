@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Nav from "@/components/Nav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="w-full xl:w-8/10 mx-auto h-screen flex flex-col justify-start items-start">
+          <Nav />
+          <main className='w-full flex-grow overflow-y-auto py-10 px-4 flex flex-col justify-start items-center box-border'>
+            {children}
+          </main>
+          <footer className='w-full min-h-20 flex justify-center items-center
+                          bg-black text-white'>
+            K-Digital 2025 2기
+          </footer>
+        </div>
       </body>
     </html>
   );
